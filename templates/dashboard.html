@@ -3,145 +3,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TZR WHITE CONSOLE | OXY MODS</title>
+<title>OXY MODS GLORY CONSOLE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:12px;background:#edf0f5;color:#303440;font-family:Arial}
-.top,.console,.controls,.inputbox{background:white;border:1px solid #dce1e8;border-radius:22px;box-shadow:0 3px 10px #0001}
-.top{padding:12px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:13px}
-.logo{background:linear-gradient(45deg,#ff8b00,#edbd00);color:white;padding:13px;border-radius:14px;font-weight:bold}
-.name{flex:1;font-weight:bold;min-width:85px}
-.name small{font-size:10px;color:#888}
-.pill{border:1px solid #e7b84e;color:#a16b16;padding:8px;border-radius:20px;font-size:12px}
-#status{border-color:#e4aaaa;color:#c33}
-button{border:0;border-radius:14px;padding:12px 8px;font-weight:bold;background:#fff;color:#343b49;border:1px solid #dce1e8;cursor:pointer}
-button:active{opacity:.7}
-.exit,.red{background:#e83c43;color:white;border:0}
-.console{height:calc(100dvh - 340px);min-height:260px;padding:14px;margin-bottom:12px;overflow:auto}
-.head{display:flex;justify-content:space-between;gap:5px;border-bottom:1px solid #eee;padding-bottom:12px;color:#a64c3d;font-size:12px;font-weight:bold}
-#logs{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 monospace;color:#a15b24;padding-top:10px}
-.controls{padding:9px;margin-bottom:11px}
-.row{display:flex;gap:7px;margin-bottom:8px}
-.row:last-child{margin-bottom:0}
-.row button{flex:1;min-width:0;font-size:12px}
-.orange{background:#ef9b13;color:white;border:0}
-.inputbox{display:flex;align-items:center;padding:7px;gap:7px}
-input{min-width:0;flex:1;border:0;outline:0;font-size:16px;padding:10px}
-.send{background:#e84b30;color:white;border:0}
-@media(max-width:380px){body{padding:7px}.pill{padding:6px;font-size:10px}.row button{font-size:10px;padding:11px 3px}}
+body{
+ margin:0;background:#050505;color:#eee;
+ font-family:monospace;padding:13px;
+}
+:root{--green:#00ffc3;--cyan:#19dfff;--orange:#ff9c20}
+.rainbow{
+ background:linear-gradient(90deg,#ff1744,#ff9100,#ffe600,#00e676,#00cfff,#8c55ff,#ff40a0);
+ background-size:300% 300%;
+ animation:rainbow 5s linear infinite;
+ color:transparent;background-clip:text;
+ -webkit-background-clip:text;font-weight:bold
+}
+@keyframes rainbow{to{background-position:300% 50%}}
+.header{
+ text-align:center;border-top:3px solid var(--green);
+ border-bottom:3px solid var(--green);
+ padding:17px 5px;margin-bottom:15px;
+}
+.header h2{font-size:19px;margin:5px}
+.header p{font-size:12px;color:#aaa;line-height:1.8}
+.statusbar{
+ display:flex;justify-content:space-around;
+ flex-wrap:wrap;gap:10px;margin:15px 0;
+ color:var(--green);font-size:12px
+}
+.card{
+ border:1px solid var(--green);
+ padding:13px;margin:13px 0;
+ position:relative;
+}
+.card:before{
+ content:"";position:absolute;left:-1px;top:-1px;
+ width:5px;height:100%;background:var(--green)
+}
+.cardtitle{
+ color:var(--cyan);font-weight:bold;
+ border-bottom:1px solid #555;padding-bottom:10px;
+ margin-bottom:12px
+}
+#logs{
+ height:43vh;min-height:260px;max-height:520px;
+ overflow:auto;white-space:pre-wrap;
+ overflow-wrap:anywhere;font-size:13px;
+ line-height:1.65;color:#ddd;
+}
+.green{color:var(--green)}
+.cyan{color:var(--cyan)}
+.orange{color:var(--orange)}
+.red{color:#ff526b}
+.muted{color:#888}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{
+ background:#101010;color:white;border:1px solid #555;
+ padding:13px 4px;font-size:12px;font-weight:bold;
+ border-radius:5px;cursor:pointer;
+}
+button:active{opacity:.6}
+.start{border-color:#00d99b;color:#00ffc3}
+.stop{border-color:#ff405d;color:#ff526b}
+.sync{border-color:#ff9c20;color:#ffb33d}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
+.inputrow{display:flex;gap:7px;margin-top:13px}
+input{
+ min-width:0;flex:1;background:#111;color:white;
+ border:1px solid var(--green);padding:13px;font-family:monospace;
+}
+.send{border-color:var(--cyan);color:var(--cyan)}
+.footer{text-align:center;color:#777;font-size:11px;margin:18px 0}
+@media(max-width:380px){
+ body{padding:8px}
+ .buttons{grid-template-columns:repeat(2,1fr)}
+ #logs{font-size:12px}
+}
 </style>
 </head>
 <body>
 
-<div class="top">
- <div class="logo">TZR</div>
- <div class="name">TZR GUI<br><small>OXY MODS CONTROL PANEL</small></div>
- <div class="pill" id="timer">00:00:00</div>
- <div class="pill">5MB</div>
- <div class="pill" id="status">CHECKING</div>
- <form method="post" action="/logout">
-  <button class="exit">EXIT</button>
- </form>
+<div class="header">
+ <h2 class="rainbow">OXY MODS — GLORY CONSOLE</h2>
+ <h2 class="rainbow">RAINBOW TERMINAL EDITION</h2>
+ <p>
+ <span class="rainbow">◆ OFFICIAL OXY MODS ◆</span><br>
+ <span class="green">● LIVE</span>
+ &nbsp; | &nbsp; <span class="cyan">SERVER CONNECTED</span>
+ </p>
 </div>
 
-<div class="console" id="console">
- <div class="head">
-  <span>● ● ● &nbsp; TZR WHITE CONSOLE</span>
-  <span>LIVE LOGS</span>
- </div>
- <div id="logs">[*] Initializing OXY MODS...
-[+] Dashboard loaded.
-[*] Connecting to server...</div>
+<div class="statusbar">
+ <span>● <span class="green">LIVE</span></span>
+ <span id="connection">CHECKING...</span>
+ <span>OXY CONTROL PANEL</span>
+ <span id="uptime">00:00:00</span>
 </div>
 
-<div class="controls">
- <div class="row">
-  <button onclick="startBot()">CMD : 1</button>
-  <button onclick="refresh()">CMD : 2</button>
-  <button class="red" onclick="stopBot()">CMD : 3</button>
-  <button onclick="refresh()">STATUS</button>
+<div class="card">
+ <div class="cardtitle">[ 01 · WORKER CONTROL ]</div>
+ <div class="buttons">
+  <button class="start" onclick="startWorker()">CMD : 1<br>START</button>
+  <button class="sync" onclick="refresh()">CMD : 2<br>STATUS</button>
+  <button class="stop" onclick="stopWorker()">CMD : 3<br>STOP</button>
+  <button onclick="refresh()">REFRESH</button>
  </div>
- <div class="row">
-  <button class="orange" onclick="toggleScroll()">SCROLL : <span id="scrollState">ON</span></button>
-  <button onclick="clearLogs()">CLEAR</button>
-  <button onclick="copyLogs()">COPY</button>
-  <button class="red" onclick="refresh()">SYNC/RUN</button>
+ <p>WORKER STATUS : <b id="workerStatus" class="orange">CHECKING</b></p>
+</div>
+
+<div class="card">
+ <div class="cardtitle">[ 02 · OXY LIVE CONSOLE ]</div>
+ <div id="logs">[+] Initializing OXY MODS Console...
+[+] Connecting to backend...
+[*] Waiting for server logs...</div>
+</div>
+
+<div class="card">
+ <div class="cardtitle">[ 03 · TERMINAL TOOLS ]</div>
+ <div class="tools">
+  <button onclick="toggleScroll()">SCROLL: <span id="scrollState">ON</span></button>
+  <button onclick="clearLogs()">CLEAR VIEW</button>
+  <button onclick="copyLogs()">COPY LOGS</button>
+ </div>
+ <div class="inputrow">
+  <input id="message" placeholder="Type local note..." autocomplete="off">
+  <button class="send" onclick="sendNote()">SEND</button>
  </div>
 </div>
 
-<div class="inputbox">
- <span style="color:#df493d;font-size:24px">›</span>
- <input id="message" placeholder="Type message here...">
- <button class="send" onclick="sendMessage()">SEND</button>
+<div class="footer">
+ OXY MODS CONTROL PANEL · AUTHORIZED WORKER ONLY
 </div>
 
 <script>
 let autoScroll=true;
-let started=Date.now();
+let boot=Date.now();
+let lastLogs='';
 
-function addLog(s){
- const el=document.getElementById('logs');
- el.textContent += '\n'+s;
- if(autoScroll) el.scrollTop=el.scrollHeight;
+const logs=document.getElementById('logs');
+
+function localLog(s){
+ logs.textContent+='\n'+s;
+ if(autoScroll)logs.scrollTop=logs.scrollHeight;
 }
 
-async function api(url,method='GET'){
- const r=await fetch(url,{
-  method:method,
+async function api(path,method='GET'){
+ const response=await fetch(path,{
+  method,
   credentials:'same-origin',
   headers:{'Accept':'application/json'}
  });
- if(r.status===401){
+ if(response.status===401){
   location.href='/login';
-  throw Error('Login required');
+  throw Error('Login expired');
  }
- const data=await r.json();
- if(!r.ok) throw Error(data.error||'Request failed');
+ let data=await response.json();
+ if(!response.ok)throw Error(data.error||'Server error');
  return data;
 }
 
-async function startBot(){
+async function startWorker(){
  try{
-  const d=await api('/api/start','POST');
-  addLog('[+] '+(d.message||'Worker started'));
+  localLog('[CMD 1] Sending start request...');
+  const data=await api('/api/start','POST');
+  localLog('[+] '+(data.message||'Worker start request accepted'));
   await refresh();
- }catch(e){addLog('[ERROR] '+e.message)}
+ }catch(e){localLog('[ERROR] '+e.message)}
 }
 
-async function stopBot(){
+async function stopWorker(){
  try{
+  localLog('[CMD 3] Sending stop request...');
   await api('/api/stop','POST');
-  addLog('[!] Stop requested');
+  localLog('[+] Stop request sent');
   await refresh();
- }catch(e){addLog('[ERROR] '+e.message)}
+ }catch(e){localLog('[ERROR] '+e.message)}
 }
 
 async function refresh(){
  try{
-  const [s,l]=await Promise.all([
+  const [status,data]=await Promise.all([
    api('/api/status'),
    api('/api/logs')
   ]);
-  const status=document.getElementById('status');
-  status.textContent=s.running?'RUNNING':'STOPPED';
-  status.style.color=s.running?'#169b54':'#c33';
 
-  if(Array.isArray(l.lines)){
-   const el=document.getElementById('logs');
-   const old=el.scrollTop;
-   el.textContent=l.lines.join('\n');
-   if(autoScroll) el.scrollTop=el.scrollHeight;
-   else el.scrollTop=old;
+  document.getElementById('connection').textContent='CONNECTED';
+
+  const running=status.running;
+  const el=document.getElementById('workerStatus');
+  el.textContent=running?'● RUNNING':'● STOPPED';
+  el.className=running?'green':'red';
+
+  if(Array.isArray(data.lines)){
+   const newText=data.lines.join('\n');
+   if(newText!==lastLogs){
+    lastLogs=newText;
+    logs.textContent=newText||'[+] Server connected. Waiting for worker logs...';
+    if(autoScroll)logs.scrollTop=logs.scrollHeight;
+   }
   }
  }catch(e){
-  if(e.message!=='Login required'){
-   document.getElementById('status').textContent='OFFLINE';
-  }
+  document.getElementById('connection').textContent='OFFLINE';
+  document.getElementById('workerStatus').textContent='UNKNOWN';
+  document.getElementById('workerStatus').className='red';
+  if(e.message!=='Login expired'){}
  }
 }
 
 function clearLogs(){
- document.getElementById('logs').textContent='';
+ logs.textContent='[+] Local console view cleared.';
+ lastLogs='';
 }
 
 function toggleScroll(){
@@ -151,21 +222,26 @@ function toggleScroll(){
 
 async function copyLogs(){
  try{
-  await navigator.clipboard.writeText(document.getElementById('logs').textContent);
-  addLog('[+] Copied');
- }catch(e){addLog('[ERROR] Copy unavailable')}
+  await navigator.clipboard.writeText(logs.textContent);
+  localLog('[+] Logs copied');
+ }catch(e){localLog('[ERROR] Clipboard unavailable')}
 }
 
-function sendMessage(){
+function sendNote(){
  const input=document.getElementById('message');
- if(!input.value.trim())return;
- addLog('[LOCAL MESSAGE] '+input.value.trim());
+ const value=input.value.trim();
+ if(!value)return;
+ localLog('[LOCAL NOTE] '+value);
  input.value='';
 }
 
+document.getElementById('message').addEventListener('keydown',e=>{
+ if(e.key==='Enter')sendNote();
+});
+
 setInterval(()=>{
- let t=Math.floor((Date.now()-started)/1000);
- document.getElementById('timer').textContent=
+ let t=Math.floor((Date.now()-boot)/1000);
+ document.getElementById('uptime').textContent=
  [Math.floor(t/3600),Math.floor(t/60)%60,t%60]
  .map(x=>String(x).padStart(2,'0')).join(':');
 },1000);
