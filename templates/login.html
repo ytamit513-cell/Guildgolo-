@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OXY Admin Login</title>
+    <style>
+        body {
+            background: #090914;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+        }
+        form {
+            background: #171727;
+            padding: 25px;
+            border-radius: 15px;
+        }
+        input, button {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+        button {
+            background: #a34cff;
+            color: white;
+            border: none;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <form method="POST">
+        <h2>OXY CONTROL</h2>
+        <input type="password" name="password"
+               placeholder="Admin Password" required>
+        <button type="submit">Login</button>
+    </form>
+</body>
+</html>
